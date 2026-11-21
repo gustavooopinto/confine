@@ -45,7 +45,7 @@ class Sysdig(MonitoringTool):
             self.proc.wait(timeout=1)
 
     def runWithDuration(self, duration):
-        cmd = ["sysdig", "-pc", "evt.type=execve", "-M", str(duration),
+        cmd = ["sysdig", "--modern-bpf", "-pc", "evt.type=execve", "-M", str(duration),
                "-w", self.tmpFile]
         self.logger.debug("Running command:" + str(cmd))
         self.proc = subprocess.Popen(cmd)
